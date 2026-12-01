@@ -7,7 +7,7 @@ Chart creation tools for Strands Agents, implemented natively for Python and Typ
 | Language | Package | Status | Source |
 | --- | --- | --- | --- |
 | Python | [`strands-chart-tool` on PyPI](https://pypi.org/project/strands-chart-tool/) | Published | [`python/`](python/) |
-| TypeScript | `strands-chart-tool` on npm | In development | [`typescript/`](typescript/) |
+| TypeScript | [`strands-chart-tool` on npm](https://www.npmjs.com/package/strands-chart-tool) | Published | [`typescript/`](typescript/) |
 
 The packages use the language's native Strands SDK and are released independently. Their interfaces and validation behavior are kept aligned.
 
@@ -17,7 +17,11 @@ The packages use the language's native Strands SDK and are released independentl
 pip install strands-chart-tool
 ```
 
-The TypeScript package is being prepared for its first npm release. For development instructions, see [`typescript/README.md`](typescript/README.md).
+```bash
+npm install strands-chart-tool @strands-agents/sdk
+```
+
+See the [TypeScript package guide](typescript/README.md) for inputs and usage.
 
 ## Use with a Strands agent
 

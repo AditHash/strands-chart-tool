@@ -2,8 +2,6 @@
 
 Native TypeScript chart tool for [Strands Agents](https://strandsagents.com/). It creates bar, line, scatter, pie, and histogram charts from row data or CSV and saves them as PNG or SVG without running model-generated code.
 
-> **Release status:** The Python package is published on PyPI. The TypeScript package is implemented and tested, but has not been published to npm yet.
-
 ## Requirements
 
 - Node.js 22 or later
@@ -11,17 +9,8 @@ Native TypeScript chart tool for [Strands Agents](https://strandsagents.com/). I
 
 ## Install
 
-After the first npm release:
-
 ```bash
 npm install strands-chart-tool @strands-agents/sdk
-```
-
-Until then, build from this repository:
-
-```bash
-npm install
-npm run build
 ```
 
 ## Use with a Strands agent
@@ -82,7 +71,7 @@ Tests render every chart type in both formats and exercise the tool inside a Str
 
 ## Release
 
-TypeScript releases use `typescript-vX.Y.Z` Git tags and GitHub Actions trusted publishing to npm. Configure `AditHash/strands-chart-tool`, workflow `publish-typescript.yml`, environment `npm` as the package's trusted publisher on npmjs.com. The workflow is ready but publishing waits for the first npm release setup.
+TypeScript releases can use `typescript-vX.Y.Z` Git tags and GitHub Actions trusted publishing to npm. Configure `AditHash/strands-chart-tool`, workflow `publish-typescript.yml`, environment `npm` as the package's trusted publisher on npmjs.com before using that workflow.
 
 ## License
 
