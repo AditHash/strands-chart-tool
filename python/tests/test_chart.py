@@ -4,7 +4,6 @@ from unittest.mock import MagicMock
 import pytest
 from strands import Agent
 from strands.models import Model
-
 from strands_chart_tool import create_chart
 
 

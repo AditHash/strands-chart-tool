@@ -5,6 +5,10 @@ __pycache__/
 .venv/
 build/
 dist/
+node_modules/
+coverage/
+target/
+*.tsbuildinfo
 # Local assistant material and credentials
 AGENTS.md
 CLAUDE.md
