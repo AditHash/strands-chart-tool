@@ -1,5 +1,9 @@
 # Strands Chart Tool
 
+[![PyPI version](https://img.shields.io/pypi/v/strands-chart-tool)](https://pypi.org/project/strands-chart-tool/)
+[![Python versions](https://img.shields.io/pypi/pyversions/strands-chart-tool)](https://pypi.org/project/strands-chart-tool/)
+[![npm version](https://img.shields.io/npm/v/strands-chart-tool)](https://www.npmjs.com/package/strands-chart-tool)
+
 Chart creation tools for Strands Agents, implemented natively for Python and TypeScript. Both implementations support bar, line, scatter, pie, and histogram charts from structured data or CSV, with PNG and SVG output.
 
 ## Packages
