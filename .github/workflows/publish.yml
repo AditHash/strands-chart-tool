@@ -10,19 +10,23 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: python
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Verify release tag matches package version
+        working-directory: .
         env:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: |
           python - <<'PY'
           import os
           import tomllib
-          with open('pyproject.toml', 'rb') as source:
+          with open('python/pyproject.toml', 'rb') as source:
               version = tomllib.load(source)['project']['version']
           expected = f'v{version}'
           if os.environ['RELEASE_TAG'] != expected:
@@ -36,7 +40,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: python-distributions
-          path: dist/
+          path: python/dist/
           if-no-files-found: error
 
   publish:
