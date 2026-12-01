@@ -1,0 +1,45 @@
+name: Publish TypeScript package to npm
+
+on:
+  push:
+    tags: ['typescript-v*']
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: typescript
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: Verify tag matches package version
+        working-directory: .
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          node - <<'NODE'
+          const { version } = require('./typescript/package.json');
+          const expected = `typescript-v${version}`;
+          if (process.env.RELEASE_TAG !== expected) {
+            throw new Error(`Release tag must be ${expected}`);
+          }
+          NODE
+      - run: npm install --global npm@latest
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run format:check
+      - run: npm run build
+      - run: npm publish --access public
