@@ -5,3 +5,10 @@ __pycache__/
 .venv/
 build/
 dist/
+# Local assistant material and credentials
+AGENTS.md
+CLAUDE.md
+.codex/
+.agents/
+.env
+.env.*
