@@ -4,9 +4,13 @@ A Python tool for creating charts from structured data in [Strands Agents](https
 
 ## Install
 
+Install from GitHub:
+
 ```bash
-pip install .
+pip install git+https://github.com/AditHash/strands-chart-tool.git
 ```
+
+After the first PyPI release, install with `pip install strands-chart-tool`.
 
 ## Use with a Strands agent
 
@@ -52,3 +56,7 @@ The return value uses the Strands tool-result format: `status` and a `content` l
 pip install -e '.[test]'
 python -m pytest
 ```
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE).
